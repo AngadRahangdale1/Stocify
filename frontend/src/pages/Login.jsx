@@ -1,0 +1,87 @@
+import { useState } from "react";
+import API from "../api/axios";
+import { Link, useNavigate } from "react-router-dom";
+
+function Login() {
+  const navigate = useNavigate();
+
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const res = await API.post("/auth/login", formData);
+
+      localStorage.setItem("token", res.data.token);
+      localStorage.setItem("user", JSON.stringify(res.data.user));
+
+      alert("Login Successful");
+      navigate("/dashboard");
+    } catch (err) {
+      alert(err.response?.data?.message || "Login Failed");
+    }
+  };
+
+  return (
+  <div className="mx-auto grid min-h-[75vh] items-center gap-6 lg:grid-cols-2">
+    <section className="ui-panel card-3d float-subtle p-8">
+    <p className="text-xs uppercase tracking-[0.28em] text-neutral-400">Stock Dashboard</p>
+    <h1 className="mt-3 text-4xl font-bold leading-tight text-white">Trade smarter with a focused interface.</h1>
+    <p className="mt-4 max-w-lg text-sm leading-6 text-neutral-300">
+      Fast search, clean portfolio views, and smooth transaction tracking in one secure platform.
+    </p>
+    </section>
+
+    <form onSubmit={handleSubmit} className="ui-panel card-3d shine-line w-full p-7">
+    <h2 className="text-2xl font-semibold text-white">Login</h2>
+    <p className="mt-1 text-sm text-neutral-400">Welcome back.</p>
+
+    <div className="mt-6 space-y-4">
+      <input
+      name="email"
+      type="email"
+      placeholder="Email"
+      onChange={handleChange}
+      className="w-full rounded-lg border border-white/20 bg-black/50 px-3 py-2 text-sm text-white outline-none transition focus:border-white/50"
+      required
+      />
+      <input
+      name="password"
+      type="password"
+      placeholder="Password"
+      onChange={handleChange}
+      className="w-full rounded-lg border border-white/20 bg-black/50 px-3 py-2 text-sm text-white outline-none transition focus:border-white/50"
+      required
+      />
+    </div>
+
+    <button
+      type="submit"
+	  className="mt-6 w-full rounded-lg border border-blue-500 bg-blue-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-600"
+    >
+      Login
+    </button>
+
+    <p className="mt-4 text-center text-sm text-neutral-300">
+      Don&apos;t have an account?{" "}
+      <Link to="/signup" className="font-medium text-white hover:underline">
+      Sign up
+      </Link>
+    </p>
+    </form>
+  </div>
+  );
+}
+
+export default Login;

@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+	color-scheme: dark;
+}
+
+body {
+	min-height: 100vh;
+	background: #0f172a;
+	color: #f1f5f9;
+}
+
+#root {
+	min-height: 100vh;
+}
+
+.app-shell {
+	position: relative;
+	min-height: 100vh;
+	background: radial-gradient(circle at top, #1e293b 0%, #111827 45%, #0f172a 100%);
+}
+
+.bg-orb {
+	position: absolute;
+	border-radius: 9999px;
+	filter: blur(70px);
+	opacity: 0.35;
+	animation: drift 8s ease-in-out infinite;
+}
+
+.bg-orb-left {
+	top: 6rem;
+	left: -6rem;
+	width: 18rem;
+	height: 18rem;
+	background: #3b82f6;
+}
+
+.bg-orb-right {
+	right: -6rem;
+	bottom: 8rem;
+	width: 16rem;
+	height: 16rem;
+	background: #1d4ed8;
+	animation-delay: 1s;
+}
+
+.ui-panel {
+	border-radius: 1rem;
+	border: 1px solid rgba(148, 163, 184, 0.25);
+	background: rgba(30, 41, 59, 0.84);
+	backdrop-filter: blur(12px);
+}
+
+.card-3d {
+	transform-style: preserve-3d;
+	transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+}
+
+.card-3d:hover {
+	transform: perspective(900px) rotateX(5deg) rotateY(-5deg) translateY(-3px);
+	border-color: rgba(59, 130, 246, 0.6);
+	box-shadow: 0 16px 38px rgba(30, 64, 175, 0.35);
+}
+
+.float-subtle {
+	animation: floatY 4s ease-in-out infinite;
+}
+
+.shine-line {
+	position: relative;
+	overflow: hidden;
+}
+
+.shine-line::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -120%;
+	width: 80%;
+	height: 1px;
+	background: linear-gradient(to right, transparent, rgba(59, 130, 246, 0.9), transparent);
+	animation: shine 3.5s linear infinite;
+}
+
+@keyframes drift {
+	0%,
+	100% {
+		transform: translateY(0px) scale(1);
+	}
+	50% {
+		transform: translateY(-18px) scale(1.05);
+	}
+}
+
+@keyframes floatY {
+	0%,
+	100% {
+		transform: translateY(0px);
+	}
+	50% {
+		transform: translateY(-8px);
+	}
+}
+
+@keyframes shine {
+	from {
+		left: -120%;
+	}
+	to {
+		left: 140%;
+	}
+}
