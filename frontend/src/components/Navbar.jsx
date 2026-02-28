@@ -51,9 +51,9 @@ function Navbar({ onMenuToggle }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-black/80 backdrop-blur-xl">
-    <div className="w-full px-4 py-4 sm:px-6 lg:px-8">
-    <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-3">
-      <div className="flex items-center gap-2 justify-self-start">
+    <div className="w-full px-4 py-3 sm:px-6 lg:px-8">
+    <div className="flex w-full flex-wrap items-center justify-between gap-3 md:grid md:grid-cols-[1fr_auto_1fr]">
+      <div className="flex items-center gap-2 md:justify-self-start">
       <NavLink to={token ? "/dashboard" : "/login"} className="text-lg font-bold tracking-tight text-white">
         STOCKIFY
       </NavLink>
@@ -68,7 +68,7 @@ function Navbar({ onMenuToggle }) {
       )}
       </div>
 
-      <nav className={`${token ? "w-[360px]" : "w-[260px]"} justify-self-center`}>
+      <nav className="order-3 w-full md:order-none md:w-auto md:justify-self-center">
       <div className={`grid ${token ? "grid-cols-3" : "grid-cols-2"} gap-2`}>
         {navLinks.map((link) => (
         <NavLink
@@ -88,7 +88,7 @@ function Navbar({ onMenuToggle }) {
       </div>
       </nav>
 
-      <div className="flex items-center gap-2 justify-self-end">
+      <div className="flex items-center gap-2 md:justify-self-end">
       {token && (
         user?.photoUrl ? (
         <img

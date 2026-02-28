@@ -35,15 +35,15 @@ function Login() {
 
   return (
   <div className="mx-auto grid min-h-[75vh] items-center gap-6 lg:grid-cols-2">
-    <section className="ui-panel card-3d float-subtle p-8">
+    <section className="ui-panel card-3d float-subtle p-6 sm:p-8">
     <p className="text-xs uppercase tracking-[0.28em] text-neutral-400">Stock Dashboard</p>
-    <h1 className="mt-3 text-4xl font-bold leading-tight text-white">Trade smarter with a focused interface.</h1>
+    <h1 className="mt-3 text-3xl font-bold leading-tight text-white sm:text-4xl">Trade smarter with a focused interface.</h1>
     <p className="mt-4 max-w-lg text-sm leading-6 text-neutral-300">
       Fast search, clean portfolio views, and smooth transaction tracking in one secure platform.
     </p>
     </section>
 
-    <form onSubmit={handleSubmit} className="ui-panel card-3d shine-line w-full p-7">
+    <form onSubmit={handleSubmit} className="ui-panel card-3d shine-line w-full p-5 sm:p-7">
     <h2 className="text-2xl font-semibold text-white">Login</h2>
     <p className="mt-1 text-sm text-neutral-400">Welcome back.</p>
 

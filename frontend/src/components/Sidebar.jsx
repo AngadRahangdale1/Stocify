@@ -14,13 +14,13 @@ function Sidebar({ isOpen, onClose }) {
       {isOpen && (
         <button
           onClick={onClose}
-          className="fixed inset-x-0 bottom-0 top-[73px] z-40 bg-black/60"
+          className="fixed inset-0 z-40 bg-black/60"
           aria-label="Close sidebar"
         />
       )}
 
       <aside
-        className={`fixed left-0 top-[73px] z-50 h-[calc(100vh-73px)] w-72 transform border-r border-white/15 bg-black/95 p-4 transition-transform duration-300 ${
+        className={`fixed left-0 top-0 z-50 h-screen w-72 transform border-r border-white/15 bg-black/95 p-4 pt-20 transition-transform duration-300 ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >

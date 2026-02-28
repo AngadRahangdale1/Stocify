@@ -32,15 +32,15 @@ function Signup() {
 
   return (
   <div className="mx-auto grid min-h-[75vh] items-center gap-6 lg:grid-cols-2">
-    <section className="ui-panel card-3d float-subtle p-8">
+    <section className="ui-panel card-3d float-subtle p-6 sm:p-8">
     <p className="text-xs uppercase tracking-[0.28em] text-neutral-400">Create Account</p>
-    <h1 className="mt-3 text-4xl font-bold leading-tight text-white">Start building your investing workflow.</h1>
+    <h1 className="mt-3 text-3xl font-bold leading-tight text-white sm:text-4xl">Start building your investing workflow.</h1>
     <p className="mt-4 max-w-lg text-sm leading-6 text-neutral-300">
       One account gives you access to stocks, portfolio tracking, and transaction insights.
     </p>
     </section>
 
-    <form onSubmit={handleSubmit} className="ui-panel card-3d shine-line w-full p-7">
+    <form onSubmit={handleSubmit} className="ui-panel card-3d shine-line w-full p-5 sm:p-7">
     <h2 className="text-2xl font-semibold text-white">Signup</h2>
     <p className="mt-1 text-sm text-neutral-400">Set up your account in seconds.</p>
 
